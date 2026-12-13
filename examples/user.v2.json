@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreateUser (v2)",
+  "type": "object",
+  "required": [
+    "age",
+    "country"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 18
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "pro",
+        "team"
+      ]
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "zip": {
+      "type": "string",
+      "pattern": "^[0-9]{5}$"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2
+      },
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "referrer": {
+      "type": "string"
+    },
+    "score": {
+      "type": "integer"
+    },
+    "country": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2
+    },
+    "marketingOptIn": {
+      "type": "boolean"
+    }
+  }
+}

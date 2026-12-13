@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreateUser (v1)",
+  "type": "object",
+  "required": [
+    "age"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 13
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "pro",
+        "legacy"
+      ]
+    },
+    "email": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "referrer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "score": {
+      "type": "number"
+    }
+  }
+}

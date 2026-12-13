@@ -1,0 +1,49 @@
+{
+  "name": "schemawitness",
+  "version": "1.0.0",
+  "description": "Free, open-source, 100% client-side JSON Schema / OpenAPI breaking-change prover with concrete counterexample payloads + OpenAI / Anthropic / Gemini structured-output strict-mode linter.",
+  "type": "module",
+  "bin": {
+    "schemawitness": "bin/schemawitness.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.html",
+    "llms.txt",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
+  "scripts": {
+    "start": "node bin/schemawitness.js",
+    "test": "node --test test/*.test.js",
+    "screenshot": "node tools/screenshot.js"
+  },
+  "keywords": [
+    "json-schema",
+    "openapi",
+    "breaking-changes",
+    "api-versioning",
+    "structured-outputs",
+    "openai",
+    "gemini",
+    "anthropic",
+    "schema-diff",
+    "contract-testing"
+  ],
+  "author": "qyyur (https://t.me/qyyur)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iliyaghobady403-ops/schemawitness.git"
+  },
+  "homepage": "https://iliyaghobady403-ops.github.io/schemawitness/",
+  "bugs": "https://github.com/iliyaghobady403-ops/schemawitness/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

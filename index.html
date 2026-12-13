@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schemawitness — JSON Schema & OpenAPI breaking-change prover + LLM structured output strict-mode linter</title>
+<meta name="description" content="Free, open-source, 100% client-side tool that diffs two JSON Schemas or OpenAPI specs, proves every breaking change with a concrete failing JSON payload (witness), and lints schemas for OpenAI Structured Outputs strict mode, Anthropic strict tool use and Gemini responseSchema with 1-click auto-fix.">
+<meta name="keywords" content="json schema diff, openapi breaking changes, json schema breaking change detector, openai structured outputs strict mode validator, gemini response schema, anthropic tool schema, json schema compatibility">
+<meta name="author" content="@qyyur">
+<link rel="canonical" href="https://iliyaghobady403-ops.github.io/schemawitness/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="schemawitness — prove your API change is breaking, with a real payload">
+<meta property="og:description" content="JSON Schema / OpenAPI breaking-change prover with concrete counterexample payloads + OpenAI/Anthropic/Gemini strict-mode linter. 100% local.">
+<meta property="og:url" content="https://iliyaghobady403-ops.github.io/schemawitness/">
+<meta property="og:image" content="https://iliyaghobady403-ops.github.io/schemawitness/docs/screenshots/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbbf24'/%3E%3Cpath d='M11 8c-3 0-3 2-3 4s0 4-2 4c2 0 2 2 2 4s0 4 3 4M21 8c3 0 3 2 3 4s0 4 2 4c-2 0-2 2-2 4s0 4-3 4' stroke='%2309090b' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cpath d='m13 16 2.5 2.5L20 13' stroke='%2309090b' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/ui/base.css">
+<link rel="stylesheet" href="src/ui/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"schemawitness","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser)","offers":{"@type":"Offer","price":"0"},"description":"Open-source client-side JSON Schema and OpenAPI breaking-change prover with counterexample payloads and an LLM structured-output strict-mode linter.","url":"https://iliyaghobady403-ops.github.io/schemawitness/","author":{"@type":"Person","name":"qyyur","url":"https://t.me/qyyur"},"codeRepository":"https://github.com/iliyaghobady403-ops/schemawitness","license":"https://opensource.org/licenses/MIT"}</script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 2.5c-1.6 0-1.6 1-1.6 2.3S3.4 7.5 2 8c1.4.5 1.4 1.9 1.4 3.2S3.4 13.5 5 13.5M11 2.5c1.6 0 1.6 1 1.6 2.3s0 2.7 1.4 3.2c-1.4.5-1.4 1.9-1.4 3.2s0 2.3-1.6 2.3"/><path d="m6.2 8.2 1.3 1.3 2.4-2.6"/></svg></span>schemawitness</div>
+    <div class="seg" id="presets" role="group" aria-label="Presets"></div>
+    <span class="spacer"></span>
+    <div class="seg" id="tabs" role="tablist" aria-label="Views"><button data-tab="breaking" aria-pressed="true">Breaking changes <kbd>b</kbd></button><button data-tab="llm" aria-pressed="false">LLM strict mode <kbd>m</kbd></button><button data-tab="export" aria-pressed="false">Export <kbd>x</kbd></button></div>
+    <button class="btn ghost" id="swap" title="Swap v1 / v2 (w)">⇄ Swap</button>
+    <button class="btn ghost" id="cmdk" title="Command palette"><kbd>⌘K</kbd></button>
+    <button class="btn ghost" id="theme" aria-label="Toggle theme"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 12.5v-11a5.5 5.5 0 0 1 0 11Z"/></svg></button>
+    <a class="btn ghost" href="https://github.com/iliyaghobady403-ops/schemawitness" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+  </header>
+  <section class="stats" id="stats"></section>
+  <main class="grid">
+    <section class="panel ed"><div class="panel-head"><span class="vtag">v1</span>old schema <span class="sub" id="v1st"></span><span class="spacer"></span><button class="btn sm ghost" data-fmt="v1">Format</button><button class="btn sm" data-open="v1">Open</button></div><textarea class="code" id="v1" spellcheck="false" aria-label="v1 schema"></textarea></section>
+    <section class="panel ed"><div class="panel-head"><span class="vtag v2">v2</span>new schema <span class="sub" id="v2st"></span><span class="spacer"></span><button class="btn sm ghost" data-fmt="v2">Format</button><button class="btn sm" data-open="v2">Open</button></div><textarea class="code" id="v2" spellcheck="false" aria-label="v2 schema"></textarea></section>
+    <section class="panel res"><div class="panel-head" id="reshead"></div><div class="panel-body" id="res"></div></section>
+  </main>
+  <footer class="foot">
+    <span>🔒 100% client-side — schemas never leave this tab</span><span>Witnesses are re-validated live as you edit</span><span class="spacer"></span>
+    <a href="https://github.com/iliyaghobady403-ops/schemawitness">MIT · GitHub</a><span class="credit">Built by <a href="https://t.me/qyyur" target="_blank" rel="noopener">@qyyur</a></span>
+  </footer>
+</div>
+<input type="file" id="file" accept=".json,.yaml,.yml" hidden>
+<dialog id="fixdlg" style="width:min(760px,94vw)"><div class="panel-head" id="fixhead"></div><pre class="code" id="fixpre" style="max-height:60vh;overflow:auto;padding:14px;color:var(--text)"></pre></dialog>
+<script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

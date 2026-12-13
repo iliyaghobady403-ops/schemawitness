@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InvoiceExtraction",
+  "type": "object",
+  "properties": {
+    "vendor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invoice_number": {
+      "type": "string",
+      "pattern": "^INV-[0-9]+$"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "line_items": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/LineItem"
+      }
+    },
+    "payment": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Card"
+        },
+        {
+          "$ref": "#/$defs/Wire"
+        }
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "vendor",
+    "total",
+    "line_items"
+  ],
+  "$defs": {
+    "LineItem": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit_price": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "description",
+        "quantity"
+      ]
+    },
+    "Card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "card"
+        },
+        "last4": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        }
+      },
+      "required": [
+        "kind",
+        "last4"
+      ],
+      "additionalProperties": false
+    },
+    "Wire": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "wire"
+        },
+        "iban": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "iban"
+      ]
+    }
+  }
+}

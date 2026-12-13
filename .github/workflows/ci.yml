@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund
+      - name: Unit tests + headless Chrome UI smoke test
+        run: npm test
+        env:
+          CI: "true"
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: CLI smoke test
+        run: node bin/schemawitness.js demo && node bin/schemawitness.js diff examples/user.v1.json examples/user.v2.json --json > /dev/null && node bin/schemawitness.js lint examples/invoice-extraction.schema.json --provider openai --fix > /dev/null
+      - name: Static site sanity (GitHub Pages serves index.html from main)
+        run: |
+          test -f index.html && test -f llms.txt && test -f .nojekyll
+          grep -q 'Built by' index.html
+          grep -q '@qyyur' README.md
