@@ -64,7 +64,7 @@ LLM teams have the same problem with **structured outputs**: a schema that works
 
 **Browser:** open **https://iliyaghobady403-ops.github.io/schemawitness/**, paste the old and new schema (JSON Schema or OpenAPI 3.x JSON), and read the witnesses.
 
-**Local studio (Node 18+):**
+**Local studio (Node 20+):**
 
 ~~~bash
 npx github:iliyaghobady403-ops/schemawitness            # opens http://localhost:4175

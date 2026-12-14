@@ -89,10 +89,10 @@ function renderBreaking() {
       }
       html += "</div>";
     });
-    if (g.nonBreaking.length) html += g.nonBreaking.map((c) => '<div class="nb">✅ <code>' + esc(c.path) + "</code> " + esc(c.message) + "</div>").join("");
+    if (g.nonBreaking.length) html += g.nonBreaking.map((c) => '<div class="nb">✓ <code>' + esc(c.path) + "</code> " + esc(c.message) + "</div>").join("");
     html += "</div>";
   });
-  $("#res").innerHTML = html || '<div class="empty">✅ No differences — v2 accepts everything v1 accepts</div>';
+  $("#res").innerHTML = html || '<div class="empty">No differences — v2 accepts everything v1 accepts</div>';
 }
 
 const RULE_LABELS = { "root-object": "Root is an object", "root-anyof": "No anyOf/oneOf at root", "additional-properties": "additionalProperties: false", "all-required": "All properties required", "unsupported-keyword": "Only supported keywords", format: "Supported string formats", ref: "No $ref (inline)", "type-array": "No type arrays", const: "No const", oneOf: "No oneOf", allOf: "No allOf", "enum-strings": "String-only enums", recursive: "No recursion", limits: "Size / nesting limits" };

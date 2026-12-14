@@ -9,6 +9,11 @@ import { analyzeDocs, targets, isOpenAPI } from "../src/core/openapi.js";
 import { lint, summarize, fixFor, PROVIDERS } from "../src/core/llmlint.js";
 import { witnessList, vitest, pytest, markdownReport } from "../src/core/export.js";
 import { resolveRef } from "../src/core/schema.js";
+// Friendly errors instead of stack traces (missing files, bad JSON).
+const fail = (e) => { console.error("schemawitness: " + (e && e.code === "ENOENT" ? "file not found: " + e.path : e && e.code === "EISDIR" ? "expected a file, got a directory" : (e && e.message) || String(e))); process.exit(2); };
+process.on("uncaughtException", fail);
+process.on("unhandledRejection", fail);
+
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -16,7 +21,7 @@ const flag = (n) => args.includes("--" + n);
 const opt = (n, d) => { const i = args.indexOf("--" + n); return i >= 0 ? args[i + 1] : d; };
 const pos = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && ["--provider", "--port", "--host"].includes(args[i - 1])));
 const HELP = "schemawitness — prove JSON Schema / OpenAPI breaking changes with concrete payloads\n\nUsage:\n  schemawitness                              open the studio at http://localhost:4175\n  schemawitness diff old.json new.json [--json | --md | --vitest | --jest | --pytest] [--fail-on-breaking]\n  schemawitness lint schema.json [--provider openai|anthropic|gemini] [--fix]\n  schemawitness demo\n\nBuilt by @qyyur — https://t.me/qyyur";
-const load = async (p) => JSON.parse(await readFile(p, "utf8"));
+const load = async (p) => { const t = await readFile(p, "utf8"); try { return JSON.parse(t); } catch (e) { throw new Error(p + " is not valid JSON (" + e.message + ")"); } };
 const tty = process.stdout.isTTY && !flag("no-color");
 const C = (c, s) => (tty ? "\x1b[" + c + "m" + s + "\x1b[0m" : s);
 
@@ -54,6 +59,7 @@ else if (!cmd || cmd === "serve") await serve();
 else if (cmd === "diff" && pos[1] && pos[2]) { const g = analyzeDocs(await load(pos[1]), await load(pos[2])); report(g); if (flag("fail-on-breaking") && g.some((x) => x.breaking.length)) process.exit(1); }
 else if (cmd === "demo") { const { USER_V1, USER_V2 } = await import("../src/core/presets.js"); report(analyzeDocs(USER_V1, USER_V2)); }
 else if (cmd === "lint" && pos[1]) {
+  if (opt("provider") && !PROVIDERS.some((p) => p.id === opt("provider"))) { console.error("schemawitness: unknown --provider " + opt("provider") + " (use one of: " + PROVIDERS.map((p) => p.id).join(", ") + ")"); process.exit(2); }
   const doc = await load(pos[1]); const ps = opt("provider") ? [opt("provider")] : PROVIDERS.map((p) => p.id);
   const ts = targets(doc); let bad = false;
   for (const t of ts) {

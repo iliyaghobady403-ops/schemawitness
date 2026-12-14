@@ -141,3 +141,19 @@ test("schema helpers", () => {
   assert.equal(subschemaAt(USER_V2, USER_V2, ["tags", 0]).minLength, 2);
   for (const p of PRESETS) assert.ok(analyzeDocs(p.v1, p.v2));
 });
+
+test("CLI: missing files and bad input give a one-line error and exit 2", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const run = (...a) => spawnSync(process.execPath, ["bin/schemawitness.js", ...a], { encoding: "utf8" });
+  const r = run("diff", "/definitely/a.json", "/definitely/b.json");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /^schemawitness: file not found: /);
+  assert.doesNotMatch(r.stderr, /    at /);
+});
+
+test("CLI: lint with an unknown --provider names the valid ones", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, ["bin/schemawitness.js", "lint", "examples/invoice-extraction.schema.json", "--provider", "bogus"], { encoding: "utf8" });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /unknown --provider bogus \(use one of: openai/);
+});
